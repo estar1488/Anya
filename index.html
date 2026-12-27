@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подарок для тебя</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="claude:search" content="Интерактивная открытка-игра: конверт, сбор пяти летающих сердец с тёплыми словами и финальное большое сердце. Ночное небо, розовые тона.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#1a0620;--bg2:#4a0d35;--fg:#fff0f4;--h:#ff4d7d;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg) 75%) var(--bg);color:var(--fg);font-family:Georgia,serif;text-align:center;overflow:hidden;user-select:none}
+section{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 20px;box-sizing:border-box;animation:in .8s}
+section[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+h1{margin:0;font-size:1.8rem}
+p{margin:0;min-height:3em;font-size:1.2rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.env{font-size:7rem;animation:sw 2s ease-in-out infinite}
+@keyframes sw{50%{transform:translateY(-12px) rotate(6deg)}}
+.fly{position:fixed;font-size:3.2rem;color:var(--h);text-shadow:0 0 18px var(--h);transition:left 1.4s ease-in-out,top 1.4s ease-in-out;padding:8px}
+.big{width:min(72vw,300px);animation:b 1.2s infinite}
+.big svg{width:100%;fill:var(--h);filter:drop-shadow(0 0 35px var(--h))}
+@keyframes b{15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.06)}60%{transform:scale(1)}}
+i{position:fixed;font-style:normal;color:var(--h);pointer-events:none;animation:f 2s ease-out forwards}
+i.s{color:var(--fg);animation:t 3s infinite}
+@keyframes f{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@keyframes t{50%{opacity:.15}}
+</style>
+</head>
+<body>
+<section id="a"><h1>Аня, тебе письмо</h1><button class="env" aria-label="Открыть">💌</button><p>Нажми, чтобы открыть</p></section>
+<section id="g" hidden><h1>Поймай 5 сердечек</h1><p id="t" aria-live="polite">В каждом спрятаны мои слова</p><button class="fly">❤</button></section>
+<section id="z" hidden><button class="big" aria-label="Сердце"><svg viewBox="0 0 32 30"><path d="M16 29C6 21 1 16 1 9.500 1 4.500 4.800 1 9 1c3 0 5.500 1.700 7 4.200C17.500 2.700 20 1 23 1c4.200 0 8 3.500 8 8.500C31 16 26 21 16 29z"/></svg></button><h1>Аня, я люблю тебя</h1><p>Моё сердце — твоё. Нажми на него ещё раз ✨</p></section>
+<script>
+window.Telegram?.WebApp?.ready();window.Telegram?.WebApp?.expand();
+const $=s=>document.querySelector(s),R=Math.random;
+for(let k=0;k<50;k++){const s=document.createElement('i');s.className='s';s.textContent='·';s.style.cssText=`left:${R()*100}%;top:${R()*100}%;animation-delay:${R()*3}s`;document.body.append(s)}
+function boom(x,y,c){for(let k=0;k<c;k++){const s=document.createElement('i');s.textContent=['❤','♥','✦'][k%3];s.style.cssText=`left:${x}px;top:${y}px;font-size:${12+R()*24}px;--x:${(R()-.5)*420}px;--y:${(R()-.5)*600}px`;document.body.append(s);setTimeout(()=>s.remove(),2000)}}
+const h=$('.fly'),w=["Обожаю твою улыбку","С тобой даже будни особенные","Рядом с тобой я дома","Ты — моё любимое чудо","Спасибо, что ты есть"];
+let n=0,timer;
+function move(){h.style.left=10+R()*(innerWidth-90)+'px';h.style.top=innerHeight*(.58+R()*.28)+'px'}
+$('.env').onclick=()=>{$('#a').hidden=true;$('#g').hidden=false;move();timer=setInterval(move,1600)};
+h.onclick=e=>{boom(e.clientX,e.clientY,10);$('#t').textContent=w[n++];
+if(n<5)return move();
+h.hidden=true;clearInterval(timer);setTimeout(()=>{$('#g').hidden=true;$('#z').hidden=false;boom(innerWidth/2,innerHeight/2,50)},1800)};
+$('.big').onclick=()=>boom(innerWidth/2,innerHeight*.4,35);
+</script>
+</body>
+</html>
